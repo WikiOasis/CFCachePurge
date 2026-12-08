@@ -2,6 +2,8 @@
 
 namespace MediaWiki\Extension\CFCachePurge;
 
+use RuntimeException;
+
 class CFHelper
 {
 
@@ -32,7 +34,7 @@ class CFHelper
      *
      * @param array $data Purge data (e.g., ['files' => [...]] or ['prefixes' => [...]]).
      * @return array{success: bool, errors: array, messages: array} Result from Cloudflare API or error details.
-     * @throws MWException If configuration is missing.
+     * @throws RuntimeException If configuration is missing.
      */
     private static function sendPurgeRequest(array $data): array
     {
@@ -42,7 +44,7 @@ class CFHelper
             $errorMsg = 'CloudflareCachePurge configuration error: Zone ID or API Token is missing.';
             // Log the error using the global wfDebugLog function
             wfDebugLog('CFCachePurge', __METHOD__ . ': ' . $errorMsg);
-            throw new MWException($errorMsg);
+            throw new RuntimeException($errorMsg);
         }
 
         $apiUrl = "https://api.cloudflare.com/client/v4/zones/{$wgCFCachePurgeZoneID}/purge_cache";
